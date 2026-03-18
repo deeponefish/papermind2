@@ -1,0 +1,18 @@
+{
+  "name": "research-cognition-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "科研认知对齐系统 MVP（前后端）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

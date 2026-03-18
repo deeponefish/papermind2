@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>科研认知对齐系统 MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="brand-title">PaperMind：你的脑暴助手</div>
+    <div class="book-nav">
+      <button class="book-tab active" data-page="mapPage">科研知识图谱</button>
+      <button class="book-tab" data-page="insightPage">AI洞察</button>
+      <button class="book-tab" data-page="hotPage">每日热点</button>
+    </div>
+
+    <div class="global-shell">
+      <main class="page-shell">
+        <section id="mapPage" class="page active">
+          <div class="app-shell">
+        <aside class="graph-pane">
+          <header class="graph-header">
+            <h1>科研知识图谱</h1>
+            <div class="controls">
+              <label for="reorgMode">结构重组</label>
+              <select id="reorgMode">
+                <option value="method">按方法分类</option>
+                <option value="timeline">按时间演进</option>
+                <option value="application">按应用场景</option>
+              </select>
+              <button id="graphFullBtn">图谱占满</button>
+              <button id="backBtn" disabled>返回上一级</button>
+            </div>
+          </header>
+          <div id="progressArea" class="progress-area hidden">
+            <div class="progress-bar"><span id="progressBarFill"></span></div>
+            <p id="progressText">加载中...</p>
+          </div>
+          <section id="graphCanvas" class="graph-canvas"></section>
+          <section class="detail-panel">
+            <h2>节点详情 <button id="detailFullBtn">详情占满</button></h2>
+            <div id="nodeDetail" class="detail-content">点击末端节点查看结构化信息。</div>
+          </section>
+        </aside>
+
+      </div>
+        </section>
+
+    <section id="insightPage" class="page">
+      <div id="insightLayout" class="insight-layout">
+        <aside class="insight-summary">
+          <h2>AI洞察</h2>
+          <div id="insightSummary" class="detail-content">完成建模后，将基于图谱生成洞察与创新方向建议。</div>
+        </aside>
+        <section id="brainstormPanel" class="insight-chat">
+          <header class="chat-header">
+            <strong>脑暴区</strong>
+            <button id="brainstormExpandBtn" type="button">占满左侧</button>
+          </header>
+          <main class="chat-body">
+            <div id="mindHint" class="mind-hint">
+              <div>Enter：新增同级节点</div>
+              <div>Tab / Shift+Tab：调整节点层级</div>
+              <div>Delete 或 右键：删除当前节点</div>
+            </div>
+            <div id="mindBoard" class="mind-board"></div>
+          </main>
+        </section>
+      </div>
+        </section>
+
+        <section id="hotPage" class="page">
+      <div class="hot-layout">
+        <aside id="hotTabs" class="hot-tabs"></aside>
+        <section class="hot-detail">
+          <h2 id="hotTitle">每日热点论文</h2>
+          <div id="hotDetail" class="detail-content">完成检索后，这里展示论文标签页详情。</div>
+        </section>
+      </div>
+        </section>
+      </main>
+
+      <aside id="chatPane" class="chat-pane global-chat">
+        <header class="chat-header">
+          <strong>认知入口</strong>
+          <div class="controls">
+            <span class="detail-content">全局入口（跨模块持续）</span>
+            <button id="chatPanelExpandBtn" type="button">展开</button>
+          </div>
+        </header>
+        <main class="chat-body">
+          <form id="topicForm" class="topic-form">
+            <label for="topicInput">研究课题方向</label>
+            <input id="topicInput" placeholder="例如：耕地非农化遥感图像变化检测" required />
+            <label for="methodInput">细分方法</label>
+            <input id="methodInput" placeholder="例如：边缘增强 + 双时相特征融合交互" required />
+            <button type="submit" id="startBtn">开始建模与检索</button>
+          </form>
+          <div id="messages" class="messages"></div>
+          <div id="optionsArea" class="options-area"></div>
+          <div class="insight-input">
+            <input id="globalChatInput" placeholder="随时提问：方法、论文、创新点都可以..." />
+            <button id="globalChatSendBtn" type="button">发送</button>
+          </div>
+        </main>
+        <footer class="chat-footer">
+          <span class="detail-content">建模完成后自动同步图谱、洞察、热点</span>
+        </footer>
+      </aside>
+    </div>
+
+    <dialog id="paperDialog">
+      <article>
+        <h3 id="paperTitle"></h3>
+        <p id="paperBody"></p>
+      </article>
+      <button id="closePaperDialog">关闭</button>
+    </dialog>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
