@@ -2,17 +2,26 @@
   "name": "research-cognition-mvp",
   "version": "0.1.0",
   "private": true,
-  "description": "科研认知对齐系统 MVP（前后端）",
+  "description": "PaperMind research cognition MVP",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev:api": "node server.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
     "cors": "^2.8.5",
-    "express": "^4.19.2"
+    "dotenv": "^17.3.1",
+    "express": "^4.19.2",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "vite": "^5.4.19"
   }
 }
